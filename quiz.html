@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Amino Acid Quiz</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; padding: 20px; }
+    img { max-width: 300px; margin: 20px auto; display: block; }
+    input { padding: 8px; width: 60%; }
+    button { padding: 8px 15px; margin: 5px; }
+    #result { font-weight: bold; margin-top: 15px; }
+  </style>
+</head>
+<body>
+  <h1>Ôn tập tên amino acid</h1>
+  <p id="question"></p>
+  <img id="molecule" src="" alt="Molecule image">
+  <input type="text" id="answer" placeholder="Nhập tên vào đây">
+  <div>
+    <button onclick="checkAnswer()">Check</button>
+    <button onclick="nextQuestion()">Next</button>
+  </div>
+  <p id="result"></p>
+
+<script>
+const compounds = [
+  {
+    image: "glycine.png",
+    names: {
+      "thường": ["glycine"],
+      "thay thế": ["aminoethanoic acid"],
+      "bán hệ thống": ["aminoacetic acid"]
+    }
+  },
+  {
+    image: "alanine.png",
+    names: {
+      "thường": ["alanine"],
+      "thay thế": ["2-aminopropanoic acid"],
+      "bán hệ thống": ["a-aminopropionic acid"]
+    }
+  },
+  {
+    image: "valine.png",
+    names: {
+      "thường": ["valine"],
+      "thay thế": ["2-amino-3-methylbutanoic acid"],
+      "bán hệ thống": ["a-aminoisovaleric acic"]
+    }
+  },
+  {
+    image: "lysine.png",
+    names: {
+      "thường": ["lysine"],
+      "thay thế": ["2,6-diaminohexanoic acid"],
+      "bán hệ thống": ["ae-diaminocaproic acid"]
+    }
+  },
+  {
+    image: "glutamic.png",
+    names: {
+      "thường": ["glutacmic"],
+      "thay thế": ["2-aminopentane-1,5-dioic acid"],
+      "bán hệ thống": ["a-aminoglutaric acid"]
+    }
+  }
+];
+
+let currentCompound, currentType;
+
+function nextQuestion() {
+  const compound = compounds[Math.floor(Math.random() * compounds.length)];
+  const types = ["thường", "thay thế", "bán hệ thống"];
+  const type = types[Math.floor(Math.random() * types.length)];
+  currentCompound = compound;
+  currentType = type;
+
+  document.getElementById("molecule").src = compound.image;
+  document.getElementById("question").innerText = `Hãy nhập tên ${type} của chất sau:`;
+  document.getElementById("answer").value = "";
+  document.getElementById("result").innerText = "";
+}
+
+function checkAnswer() {
+  const userAns = document.getElementById("answer").value.trim().toLowerCase();
+  const validAnswers = currentCompound.names[currentType].map(n => n.toLowerCase());
+  if (validAnswers.includes(userAns)) {
+    document.getElementById("result").innerText = "✅ Đúng!";
+    document.getElementById("result").style.color = "green";
+  } else {
+    document.getElementById("result").innerText = `❌ Sai. Đáp án đúng: ${currentCompound.names[currentType].join(" / ")}`;
+    document.getElementById("result").style.color = "red";
+  }
+}
+
+// Bắt đầu quiz
+nextQuestion();
+</script>
+</body>
+</html>
